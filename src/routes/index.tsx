@@ -499,6 +499,7 @@ const NAV_ITEMS = [
   { id: 'insurance', label: 'Insurance', icon: '🛡️' },
   { id: 'neighborhoods', label: 'Neighborhoods', icon: '🏡' },
   { id: 'itinerary', label: 'Itinerary', icon: '🗓️' },
+  { id: 'renting', label: 'Renting', icon: '🏢' },
 ]
 
 function StickyNav({ active }: { active: string }) {
@@ -574,12 +575,9 @@ function StickyNav({ active }: { active: string }) {
 const CHIPS = [
   { label: 'Houston Bound 🏠', cls: 'chip-appear-1' },
   { label: 'Allergy Ready 🌿', cls: 'chip-appear-2' },
-  { label: "Atlas's Adventure", cls: 'chip-appear-3' },
-  { label: 'Fresh Start ✨', cls: 'chip-appear-4' },
-  { label: 'New Schools 🏫', cls: 'chip-appear-5' },
-  { label: 'Expert Doctors 🩺', cls: 'chip-appear-6' },
-  { label: 'Family Ready 💛', cls: 'chip-appear-7' },
-  { label: 'Dream Neighborhood 🌳', cls: 'chip-appear-8' },
+  { label: 'New Schools 🏫', cls: 'chip-appear-3' },
+  { label: 'Expert Doctors 🩺', cls: 'chip-appear-4' },
+  { label: 'Dream Neighborhood 🌳', cls: 'chip-appear-5' },
 ]
 
 function Hero() {
@@ -612,11 +610,9 @@ function Hero() {
           <p className="text-gray-500 text-lg mb-2 max-w-xl mx-auto">
             Designed for{' '}
             <span className="font-semibold text-sage-600">Atlas</span> and
-            family — a calm, step-by-step path through your big Houston move.
+            family — a calm, step-by-step path through your Houston move.
           </p>
-          <p className="text-gray-400 text-sm mb-8">
-            Medical transitions · Schools · Insurance · Neighborhoods · 5-Day Itinerary
-          </p>
+          <div className="mb-8" />
         </div>
 
         {/* Animated chips */}
@@ -694,7 +690,7 @@ const OVERVIEW_CATEGORIES: CheckCategory[] = [
         text: 'Enroll Atlas in school; submit health records + allergy action plan',
       },
       { id: 'fw-6', text: 'Meet with school nurse to introduce Atlas\'s allergy profile' },
-      { id: 'fw-7', text: 'Locate nearest children\'s hospital (Texas Children\'s is world-class)' },
+      { id: 'fw-7', text: 'Locate nearest children\'s hospital', note: 'Texas Children\'s is consistently ranked in the top 5 in the US' },
     ],
   },
   {
@@ -704,8 +700,8 @@ const OVERVIEW_CATEGORIES: CheckCategory[] = [
       { id: 'fm-1', text: 'Attend first allergist appointment; establish care plan' },
       {
         id: 'fm-2',
-        text: 'Consider allergy testing update (Houston allergens differ from other regions)',
-        note: 'Mountain cedar, gulf coast grasses, mold spores are common',
+        text: 'Consider allergy testing update',
+        note: 'Houston allergens differ — mountain cedar, gulf coast grasses, mold spores',
       },
       { id: 'fm-3', text: 'Establish care with a Houston pediatrician' },
       { id: 'fm-4', text: 'Set up MyChart or patient portal with new providers' },
@@ -734,7 +730,7 @@ function OverviewSection() {
       <EncouragingNote
         emoji="💚"
         title="You're already ahead of the game."
-        body="The fact that you're planning this carefully means Atlas is going to be set up for success in Houston. Take each item one at a time — you don't have to do everything today."
+        body="Planning this carefully means Atlas is going to be set up for success in Houston. Take each item one at a time."
         color="sage"
       />
       <InteractiveChecklist categories={OVERVIEW_CATEGORIES} />
@@ -757,36 +753,10 @@ const MEDICAL_CHECKLIST: CheckCategory[] = [
         id: 'med-2',
         text: 'Written Emergency Action Plan (EAP / Anaphylaxis Action Plan)',
       },
-      { id: 'med-3', text: 'Immunotherapy records (if applicable — vials, schedule, reactions)' },
+      { id: 'med-3', text: 'Immunotherapy records (if applicable)', note: 'Vials, schedule, reactions' },
       { id: 'med-4', text: 'Current medication list with dosages' },
       { id: 'med-5', text: 'Record of past reactions and hospitalizations' },
       { id: 'med-6', text: 'Pediatrician general wellness records (growth, vaccines)' },
-    ],
-  },
-  {
-    title: 'Houston Allergy Providers',
-    emoji: '🩺',
-    items: [
-      {
-        id: 'doc-1',
-        text: 'Texas Children\'s Hospital — Allergy & Immunology',
-        note: 'One of the top pediatric allergy programs in the US · texaschildrens.org',
-      },
-      {
-        id: 'doc-2',
-        text: 'Houston Methodist Hospital — Allergy & Immunology',
-        note: 'Adult + pediatric care, multiple locations',
-      },
-      {
-        id: 'doc-3',
-        text: 'Allergy & ENT Associates (multiple Houston locations)',
-        note: 'Large Houston-area practice with many providers',
-      },
-      {
-        id: 'doc-4',
-        text: 'Center for Immunology & Allergy Research at UTHealth Houston',
-        note: 'Academic medical center, cutting-edge treatments',
-      },
     ],
   },
   {
@@ -796,7 +766,7 @@ const MEDICAL_CHECKLIST: CheckCategory[] = [
       {
         id: 'hou-1',
         text: 'Discuss mountain cedar season with allergist (peaks Dec–Feb)',
-        note: 'Cedar fever is intense — often mistaken for a cold',
+        note: 'Often mistaken for a cold.',
       },
       {
         id: 'hou-2',
@@ -805,17 +775,63 @@ const MEDICAL_CHECKLIST: CheckCategory[] = [
       {
         id: 'hou-3',
         text: 'Ask about gulf coast grass pollen and year-round mold spores',
-        note: 'Houston\'s humidity = high mold counts year-round',
+        note: "Houston's humidity means high mold counts year-round",
       },
       {
         id: 'hou-4',
-        text: 'Consider HEPA air purifier for Atlas\'s bedroom',
+        text: "Consider HEPA air purifier for Atlas's bedroom",
       },
       {
         id: 'hou-5',
         text: 'Check Houston air quality via AirNow.gov before outdoor activities',
       },
     ],
+  },
+  {
+    title: 'First Appointments',
+    emoji: '📬',
+    items: [
+      {
+        id: 'appt-1',
+        text: 'Book new patient allergist appointment',
+        note: 'Request early and ask about the waitlist',
+      },
+      {
+        id: 'appt-2',
+        text: 'Book new patient pediatrician appointment',
+      },
+      {
+        id: 'appt-3',
+        text: 'Bring complete records to first allergist visit',
+      },
+      {
+        id: 'appt-4',
+        text: 'Set up MyChart or patient portal at new practice',
+      },
+    ],
+  },
+]
+
+const ALLERGY_PROVIDERS = [
+  {
+    icon: '🏥',
+    name: "Texas Children's Hospital — Allergy and Immunology",
+    note: 'One of the top pediatric allergy programs in the US. texaschildrens.org',
+  },
+  {
+    icon: '🏥',
+    name: 'Houston Methodist Hospital — Allergy and Immunology',
+    note: 'Adult and pediatric care, multiple locations',
+  },
+  {
+    icon: '🏥',
+    name: 'Allergy and ENT Associates',
+    note: 'Large Houston-area practice with many providers, multiple locations',
+  },
+  {
+    icon: '🔬',
+    name: 'Center for Immunology and Allergy Research at UTHealth Houston',
+    note: 'Academic medical center with advanced treatment programs',
   },
 ]
 
@@ -832,29 +848,29 @@ const ALLERGY_SEASON_ROWS = [
     season: '❄️ Winter',
     months: 'Dec – Feb',
     triggers: 'Mountain Cedar (Cedar Fever)',
-    severity: '🔴 Very High',
+    severity: 'Very High',
     tips: 'HEPA filter, limit outdoor time, pre-medicate',
   },
   {
     season: '🌸 Spring',
     months: 'Mar – May',
     triggers: 'Oak, Pecan, Elm pollen',
-    severity: '🟠 High',
-    tips: 'Close windows in car/home, rinse hair at night',
+    severity: 'High',
+    tips: 'Close windows, rinse hair at night',
   },
   {
     season: '☀️ Summer',
     months: 'Jun – Aug',
     triggers: 'Bermuda & Gulf grasses, mold',
-    severity: '🟡 Moderate',
-    tips: 'Shower after outdoor play, check daily pollen count',
+    severity: 'Moderate',
+    tips: 'Shower after outdoor play, check pollen daily',
   },
   {
     season: '🍂 Fall',
     months: 'Sep – Nov',
     triggers: 'Ragweed, mold, dust mites',
-    severity: '🟠 High',
-    tips: 'Begin antihistamines 2 weeks before season, avoid leaf piles',
+    severity: 'High',
+    tips: 'Start antihistamines 2 weeks early, avoid leaf piles',
   },
 ]
 
@@ -871,11 +887,33 @@ function MedicalSection() {
       <EncouragingNote
         emoji="🩺"
         title="Houston has world-class allergy care."
-        body="Texas Children's Hospital is consistently ranked among the top 5 children's hospitals in the US. Houston's Medical Center is the largest in the world — Atlas will be in excellent hands here."
+        body="Texas Children's Hospital is consistently ranked among the top 5 children's hospitals in the US. Houston's Medical Center is the largest in the world."
         color="sky"
       />
 
       <InteractiveChecklist categories={MEDICAL_CHECKLIST} />
+
+      <RevealDiv className="mt-8">
+        <h3 className="text-lg font-bold text-gray-800 mb-3">
+          🏥 Houston Allergy Providers
+        </h3>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {ALLERGY_PROVIDERS.map((provider) => (
+            <div
+              key={provider.name}
+              className="p-4 bg-white border border-sky-100 rounded-2xl shadow-sm"
+            >
+              <div className="flex items-start gap-3">
+                <span className="text-xl">{provider.icon}</span>
+                <div>
+                  <p className="font-semibold text-sm text-gray-800">{provider.name}</p>
+                  <p className="text-xs text-gray-500 mt-1">{provider.note}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </RevealDiv>
 
       <RevealDiv className="mt-8">
         <h3 className="text-lg font-bold text-gray-800 mb-3">
@@ -910,7 +948,7 @@ Hello,
 
 My name is [Parent Name] and I am scheduling an appointment for my child, Atlas [Last Name], age [X]. We are relocating to Houston from [City, State] and are seeking to establish care with a new allergist.
 
-Atlas has a confirmed history of [list main allergies, e.g., tree nuts, pollen, dust mites] and has been under the care of Dr. [Previous Allergist] at [Previous Practice]. I will be bringing complete medical records, including:
+Atlas has a confirmed history of [list main allergies] and has been under the care of Dr. [Previous Allergist] at [Previous Practice]. I will be bringing complete medical records, including:
   • Full allergy test results (IgE panel and skin prick)
   • Emergency Action Plan
   • Current medication list (EpiPen x2, [other medications])
@@ -922,7 +960,7 @@ Our goals for the first visit:
   3. Confirm medication plan and refill prescriptions
   4. Establish emergency protocols for school
 
-Please let me know what additional paperwork or records you need in advance. I am eager to ensure a smooth transition.
+Please let me know what additional paperwork or records you need in advance.
 
 Thank you,
 [Parent Name]
@@ -947,11 +985,9 @@ Please send the following records:
   • Any specialist notes and treatment summaries
   • Immunization records
 
-Please provide both a digital copy (PDF via patient portal or encrypted email) and a printed copy. I also need a signed copy of the Allergy Action Plan on office letterhead for Atlas's new school.
+Please provide both a digital copy (PDF) and a printed copy. I also need a signed copy of the Allergy Action Plan on office letterhead for Atlas's new school.
 
-I am happy to sign any required release forms. Please contact me at [phone/email] if you need anything further.
-
-Thank you for the wonderful care you've given Atlas.
+I am happy to sign any required release forms.
 
 Best regards,
 [Parent Name]
@@ -966,25 +1002,21 @@ Best regards,
 
 Dear [School Nurse Name],
 
-My name is [Parent Name] and my child Atlas [Last Name] will be joining [School Name] in [Grade] starting [Date]. I want to ensure a safe and informed start for Atlas.
+My name is [Parent Name] and my child Atlas [Last Name] will be joining [School Name] in [Grade] starting [Date].
 
-Atlas has a diagnosed allergy to: [list allergens, e.g., peanuts, tree nuts, bee stings]
-
+Atlas has a diagnosed allergy to: [list allergens]
 Severity: [Mild / Moderate / Severe / Anaphylaxis risk]
 
 Medications kept at school:
-  • EpiPen x2 (to be stored in nurse's office + 1 carried by Atlas if permitted)
+  • EpiPen x2 (nurse's office + 1 carried by Atlas if permitted)
   • Antihistamine: [Benadryl / Zyrtec – dosage and instructions]
-  • [Any other medications]
 
 I will bring:
-  • Signed Emergency Action Plan (EAP) on physician's letterhead
+  • Signed Emergency Action Plan on physician's letterhead
   • Extra EpiPens for the nurse's office
   • Written consent for self-carry (if applicable)
 
-I would love to schedule a 15-minute meeting before school starts to walk through Atlas's protocol. Please let me know your availability.
-
-Thank you so much for caring for our kids.
+I would love to schedule a 15-minute meeting before school starts.
 
 Warmly,
 [Parent Name]
@@ -1001,15 +1033,11 @@ Hello,
 
 I am reaching out to be placed on your waitlist for a new patient appointment with a pediatric allergist. My child, Atlas [Last Name], age [X], has a history of [main allergies] and we are relocating to Houston from [City] in [Month].
 
-We are flexible on timing and can accommodate any opening that becomes available. Our preference would be [mornings / afternoons / any time], but we are open to whatever is available.
+We are flexible on timing and can accommodate any opening. Our relocation is scheduled for [date range], so any appointment after [arrival date] works well.
 
-I can provide full medical records, previous allergy test results, and an existing Emergency Action Plan. Our relocation is scheduled for [date range], so any appointment after [arrival date] works well.
+If a cancellation becomes available, please call me at [phone]. I am happy to take any opening on short notice.
 
-If a sooner cancellation becomes available, please don't hesitate to call me at [phone]. I would be happy to take any opening on short notice.
-
-Thank you for your help — we look forward to establishing care with your team.
-
-Best,
+Thank you,
 [Parent Name]
 [Phone] | [Email]`}
         />
@@ -1143,8 +1171,8 @@ function SchoolsSection() {
 
       <EncouragingNote
         emoji="📚"
-        title="You're building Atlas's new village."
-        body="Houston has some of the most diverse, well-funded school districts in Texas. Many schools have dedicated allergen protocols and nurses every day. You don't have to choose between academic excellence and allergy safety — you can have both."
+        title="Finding the right academic home for Atlas."
+        body="Houston has some of the most diverse, well-funded school districts in Texas. Many schools have dedicated allergen protocols and nurses every day."
         color="gold"
       />
 
@@ -1172,24 +1200,24 @@ function SchoolsSection() {
         color="gold"
         template={`Dear [Teacher Name],
 
-I am [Parent Name], parent of Atlas [Last Name] in your [Subject/Grade] class. I wanted to introduce myself and share some important health information about Atlas.
+I am [Parent Name], parent of Atlas [Last Name] in your [Subject/Grade] class. I want to share some important health information about Atlas.
 
-Atlas has a diagnosed allergy to [allergens]. This allergy [is / can be] life-threatening and requires immediate attention if Atlas is exposed.
+Atlas has a diagnosed allergy to [allergens]. This allergy can be life-threatening and requires immediate attention if Atlas is exposed.
 
 What this means for your classroom:
   • Please avoid [specific foods/items] in classroom activities or celebrations
-  • Atlas carries [describe medication — e.g., an EpiPen in a blue case]
+  • Atlas carries an EpiPen in [describe case color/location]
   • In an emergency, Atlas may need to self-administer medication before you call 911
-  • The school nurse (and you) have a copy of Atlas's Emergency Action Plan
+  • The school nurse and you have a copy of Atlas's Emergency Action Plan
 
-Symptoms to watch for: [hives, throat tightening, difficulty breathing, vomiting, pale/flushed skin]
+Symptoms to watch for: hives, throat tightening, difficulty breathing, vomiting, pale or flushed skin
 
 What to do if Atlas reports symptoms:
-  1. Take it seriously immediately — do not wait to see if it gets worse
-  2. Call the school nurse (ext. [X]) right away
-  3. If Atlas uses an EpiPen — call 911 immediately after
+  1. Take it seriously immediately
+  2. Call the school nurse right away
+  3. If Atlas uses an EpiPen, call 911 immediately after
 
-I am always available to answer questions and would love to meet you at your convenience. Thank you so much for looking out for Atlas.
+I am always available to answer questions.
 
 With gratitude,
 [Parent Name]
@@ -1297,8 +1325,8 @@ function InsuranceSection() {
 
       <EncouragingNote
         emoji="💛"
-        title="Protect the coverage, protect the kid."
-        body="Health insurance gaps can be stressful — especially with allergy medications. The good news: moving to a new state qualifies your family for a Special Enrollment Period. You have 60 days from your move date to enroll in new coverage without penalty."
+        title="Moving to Texas qualifies you for a Special Enrollment Period."
+        body="You have 60 days from your move date to enroll in new coverage without penalty."
         color="sky"
       />
 
@@ -1336,82 +1364,7 @@ function InsuranceSection() {
 
 // ─── Section 5: Neighborhoods ─────────────────────────────────────────────────
 
-const NEIGHBORHOOD_COLS: TableCol[] = [
-  { key: 'name', header: 'Neighborhood' },
-  { key: 'vibe', header: 'Vibe' },
-  { key: 'schools', header: 'Schools' },
-  { key: 'allergy', header: 'Allergy Notes' },
-  { key: 'commute', header: 'Med Center Commute' },
-  { key: 'cost', header: 'Cost' },
-]
-
-const NEIGHBORHOOD_ROWS: TableRow[] = [
-  {
-    name: (
-      <div>
-        <span className="font-semibold text-sage-700">The Woodlands</span>
-        <p className="text-xs text-gray-400 mt-0.5">North Houston</p>
-      </div>
-    ),
-    vibe: '🌲 Green, planned community, resort-feel',
-    schools: 'Conroe ISD ⭐⭐⭐⭐⭐',
-    allergy: '🌳 High tree cover (beautiful but higher pollen). Great HEPA-friendly newer homes.',
-    commute: '~40–50 min',
-    cost: '$$$',
-  },
-  {
-    name: (
-      <div>
-        <span className="font-semibold text-sage-700">Sugar Land</span>
-        <p className="text-xs text-gray-400 mt-0.5">SW Houston</p>
-      </div>
-    ),
-    vibe: '🏡 Upscale suburban, very family-oriented',
-    schools: 'Fort Bend ISD ⭐⭐⭐⭐⭐',
-    allergy: '✅ Lower tree density in many areas, newer construction = better indoor air quality',
-    commute: '~30–40 min',
-    cost: '$$$',
-  },
-  {
-    name: (
-      <div>
-        <span className="font-semibold text-sage-700">Katy</span>
-        <p className="text-xs text-gray-400 mt-0.5">West Houston</p>
-      </div>
-    ),
-    vibe: '🏘️ Classic family suburb, big community feel',
-    schools: 'Katy ISD ⭐⭐⭐⭐⭐',
-    allergy: '✅ Newer homes, less mold risk. Watch grass pollen in summer.',
-    commute: '~35–50 min',
-    cost: '$$–$$$',
-  },
-  {
-    name: (
-      <div>
-        <span className="font-semibold text-sage-700">Friendswood</span>
-        <p className="text-xs text-gray-400 mt-0.5">SE Houston</p>
-      </div>
-    ),
-    vibe: '🌿 Quiet, tight-knit community',
-    schools: 'Clear Creek ISD ⭐⭐⭐⭐⭐',
-    allergy: '⚠️ Near bayous — higher mold counts. Pick elevated areas. Still very livable.',
-    commute: '~30–35 min',
-    cost: '$$',
-  },
-  {
-    name: (
-      <div>
-        <span className="font-semibold text-sage-700">West University Place</span>
-        <p className="text-xs text-gray-400 mt-0.5">Inner Loop</p>
-      </div>
-    ),
-    vibe: '🏛️ Walkable, urban-suburban, near Rice University',
-    schools: 'Houston ISD — West U Elem ⭐⭐⭐⭐',
-    allergy: '🌿 Mature trees (high pollen). Close to Texas Children\'s = great for care.',
-    commute: '~10–15 min',
-    cost: '$$$$',
-  },
-]
+// Neighborhoods now use card layout (see NeighborhoodsSection)
 
 function NeighborhoodsSection() {
   return (
@@ -1430,7 +1383,87 @@ function NeighborhoodsSection() {
         color="sage"
       />
 
-      <ComparisonTable columns={NEIGHBORHOOD_COLS} rows={NEIGHBORHOOD_ROWS} />
+      {/* Neighborhood Cards */}
+      <div className="space-y-4">
+        {[
+          {
+            name: 'The Woodlands',
+            area: 'North Houston',
+            tag: '⚠️ Higher pollen',
+            tagColor: 'bg-amber-100 text-amber-700',
+            vibe: 'Green, planned, resort-feel',
+            schools: 'Conroe ISD ⭐⭐⭐⭐⭐',
+            allergy: 'High tree cover but newer HEPA-friendly homes',
+            medCenter: '~40–50 min',
+            cost: '$$$',
+          },
+          {
+            name: 'Sugar Land',
+            area: 'SW Houston',
+            tag: '✅ Lower allergy risk',
+            tagColor: 'bg-sage-100 text-sage-700',
+            vibe: 'Upscale suburban, family-oriented',
+            schools: 'Fort Bend ISD ⭐⭐⭐⭐⭐',
+            allergy: 'Lower tree density, newer construction',
+            medCenter: '~30–40 min',
+            cost: '$$$',
+          },
+          {
+            name: 'Katy',
+            area: 'West Houston',
+            tag: '✅ Lower mold risk',
+            tagColor: 'bg-sage-100 text-sage-700',
+            vibe: 'Classic family suburb, big community feel',
+            schools: 'Katy ISD ⭐⭐⭐⭐⭐',
+            allergy: 'Newer homes. Watch grass pollen in summer.',
+            medCenter: '~35–50 min',
+            cost: '$$–$$$',
+          },
+          {
+            name: 'Friendswood',
+            area: 'SE Houston',
+            tag: '⚠️ Higher mold near bayous',
+            tagColor: 'bg-amber-100 text-amber-700',
+            vibe: 'Quiet, tight-knit community',
+            schools: 'Clear Creek ISD ⭐⭐⭐⭐⭐',
+            allergy: 'Near bayous — pick elevated areas',
+            medCenter: '~30–35 min',
+            cost: '$$',
+          },
+          {
+            name: 'West University Place',
+            area: 'Inner Loop',
+            tag: "🌿 High pollen, close to Texas Children's",
+            tagColor: 'bg-sky-100 text-sky-700',
+            vibe: 'Walkable, urban-suburban',
+            schools: 'HISD West U Elem ⭐⭐⭐⭐',
+            allergy: "Mature trees but 10 min to Texas Children's",
+            medCenter: '~10–15 min',
+            cost: '$$$$',
+          },
+        ].map((hood) => (
+          <RevealDiv key={hood.name}>
+            <div className="bg-white border border-sage-100 rounded-2xl shadow-sm p-5">
+              <div className="flex items-start justify-between flex-wrap gap-2 mb-3">
+                <div>
+                  <h4 className="font-bold text-gray-800">{hood.name}</h4>
+                  <p className="text-xs text-gray-400">{hood.area}</p>
+                </div>
+                <span className={`text-xs px-3 py-1 rounded-full font-medium ${hood.tagColor}`}>
+                  {hood.tag}
+                </span>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                <div><span className="text-gray-400">Vibe:</span> <span className="text-gray-700">{hood.vibe}</span></div>
+                <div><span className="text-gray-400">Schools:</span> <span className="text-gray-700">{hood.schools}</span></div>
+                <div><span className="text-gray-400">Allergy:</span> <span className="text-gray-700">{hood.allergy}</span></div>
+                <div><span className="text-gray-400">Med Center:</span> <span className="text-gray-700">{hood.medCenter}</span></div>
+                <div><span className="text-gray-400">Cost:</span> <span className="text-gray-700">{hood.cost}</span></div>
+              </div>
+            </div>
+          </RevealDiv>
+        ))}
+      </div>
 
       <RevealDiv className="mt-6 grid md:grid-cols-2 gap-4">
         <div className="p-5 bg-sage-50 border border-sage-200 rounded-2xl">
@@ -1440,14 +1473,14 @@ function NeighborhoodsSection() {
           <ul className="space-y-2 text-sm text-sage-700">
             {[
               'Newer construction (2010+) — better insulation, less mold',
-              'Check flood zone maps (FEMA) — flooding = mold risk',
-              'Less dense tree canopy around the house if high pollen triggers',
+              'Check flood zone maps (FEMA) — flooding causes mold',
+              'Less dense tree canopy if high pollen triggers Atlas',
               'Good HVAC systems — ask about filter type',
-              'Distance from bayous, golf courses (grass pollen)',
-              'HOA communities often maintain landscaping better',
+              'Distance from bayous and golf courses (grass pollen)',
+              'HOA communities typically maintain landscaping better',
             ].map((tip, i) => (
               <li key={i} className="flex gap-2">
-                <span className="text-sage-400">•</span> {tip}
+                <span className="text-sage-400">✅</span> {tip}
               </li>
             ))}
           </ul>
@@ -1458,11 +1491,11 @@ function NeighborhoodsSection() {
           </h4>
           <ul className="space-y-2 text-sm text-sky-700">
             {[
-              'Texas Children\'s Hospital — Medical Center (Fannin St)',
-              "Texas Children's West Campus — Katy/West Houston",
+              "Texas Children's Hospital — Medical Center (Fannin St)",
+              "Texas Children's West Campus — Katy / West Houston",
               "Texas Children's Sugar Land Campus — Fort Bend area",
               'Houston Methodist — Multiple suburban locations',
-              'Allergy & ENT Associates — 15+ Houston locations',
+              'Allergy and ENT Associates — 15+ Houston locations',
               "Children's Memorial Hermann — Medical Center",
             ].map((loc, i) => (
               <li key={i} className="flex gap-2">
@@ -1535,35 +1568,35 @@ const ITINERARY_DAYS = [
           {
             time: '9am',
             title: 'Arrive in Houston',
-            detail: 'Check into hotel. Recommended areas: Sugar Land or Katy for easy access to suburbs. Look for extended-stay suites for comfort.',
+            detail: 'Check into hotel. Recommended areas: Sugar Land or Katy for easy suburb access. Look for extended-stay suites.',
             tag: 'Logistics',
             tagColor: 'sky',
           },
           {
             time: '11am',
             title: 'River Oaks & West University Drive-Through',
-            detail: 'Get a feel for the inner loop neighborhoods. West U is walkable and close to the Medical Center. Note tree cover and green space.',
+            detail: 'Get a feel for inner loop neighborhoods. West U is walkable and close to the Medical Center. Note tree cover and green space.',
             tag: 'Neighborhoods',
             tagColor: 'sage',
           },
           {
             time: '1pm',
             title: 'Lunch at an Allergy-Friendly Spot',
-            detail: 'Try Flower Child (allergy-conscious menu, multiple locations) or True Food Kitchen. Good protein, kid-friendly, transparent ingredients.',
+            detail: 'Try Flower Child (allergy-conscious menu) or True Food Kitchen. Good protein, kid-friendly, transparent ingredients.',
             tag: 'Family',
             tagColor: 'gold',
           },
           {
             time: '3pm',
             title: 'Sugar Land / Missouri City Drive',
-            detail: "Tour Riverstone or First Colony neighborhoods. Note the master-planned feel, newer construction, and proximity to Fort Bend ISD schools. Drive by a couple of schools.",
+            detail: 'Tour Riverstone or First Colony. Note the master-planned feel, newer construction, and Fort Bend ISD schools nearby.',
             tag: 'Neighborhoods',
             tagColor: 'sage',
           },
           {
             time: '6pm',
             title: 'Family Debrief & Dinner',
-            detail: "Settle in, let Atlas decompress. Review first impressions. Dinner at a hotel restaurant or local favorite. It's a big day — pace yourselves.",
+            detail: 'Settle in, let Atlas decompress. Review first impressions over dinner. Pace yourselves.',
             tag: 'Rest',
             tagColor: 'gold',
           },
@@ -1579,37 +1612,30 @@ const ITINERARY_DAYS = [
         events={[
           {
             time: '9am',
-            title: 'Texas Medical Center Orientation Drive',
-            detail: "Drive through the TMC — largest medical complex in the world. Locate Texas Children's Hospital main campus. You'll feel the comfort of knowing this is Atlas's safety net.",
+            title: "Texas Children's Hospital Tour",
+            detail: "Visit the Medical Center campus. Note the location relative to the neighborhoods you're considering.",
             tag: 'Medical',
             tagColor: 'sky',
           },
           {
-            time: '10:30am',
-            title: 'Allergist Consultation (Pre-Booked)',
-            detail: "First appointment with new Houston allergist. Bring all records, EAP, medication list. Goal: establish care, review Houston-specific allergens, confirm medication plan.",
-            tag: 'Priority',
-            tagColor: 'sky',
-          },
-          {
-            time: '12:30pm',
-            title: 'Pharmacy Scout',
-            detail: "Locate HEB pharmacy near top neighborhood choices. HEB is Texas-beloved and has excellent pharmacists. Transfer an easy prescription to test the process.",
+            time: '11am',
+            title: 'Allergist Consultation (if pre-booked)',
+            detail: 'Bring all records. Use the New Allergist Introduction template to set the tone for the visit.',
             tag: 'Medical',
             tagColor: 'sky',
           },
           {
             time: '2pm',
-            title: 'Katy Neighborhood Tour',
-            detail: 'Drive Cinco Ranch, Firethorne, and Cane Island areas. These Katy ISD neighborhoods are highly rated for families. Note distance to Katy area Texas Children\'s campus.',
+            title: 'Katy Neighborhood Drive',
+            detail: "Tour the Cinco Ranch and LaCenterra areas. Visit a Texas Children's West Campus location nearby.",
             tag: 'Neighborhoods',
             tagColor: 'sage',
           },
           {
             time: '5pm',
-            title: 'Rest & Recovery',
-            detail: "A medical day is emotionally full. Give yourselves grace — order in, watch a movie with Atlas, and celebrate Day 2 done.",
-            tag: 'Rest',
+            title: 'HEB Grocery Run',
+            detail: 'Stock up on allergy-safe foods. HEB is a Houston institution with clear allergen labeling and a strong pharmacy.',
+            tag: 'Family',
             tagColor: 'gold',
           },
         ]}
@@ -1624,37 +1650,30 @@ const ITINERARY_DAYS = [
         events={[
           {
             time: '9am',
-            title: 'Katy ISD School Tour #1',
-            detail: 'Visit a top-rated Katy ISD elementary or middle school. Ask the nurse about allergy protocols, EpiPen storage, and 504 plan process. Take notes.',
+            title: 'School Tours (Katy ISD or Fort Bend ISD)',
+            detail: 'Pre-book two tours. Bring your school questions checklist. Ask to meet the campus nurse.',
             tag: 'Schools',
             tagColor: 'gold',
           },
           {
-            time: '11am',
-            title: 'Fort Bend ISD School Tour',
-            detail: 'Tour a Sugar Land / Fort Bend ISD campus. Compare the feel, nurse office, cafeteria setup. Ask about teacher allergy training frequency.',
-            tag: 'Schools',
-            tagColor: 'gold',
-          },
-          {
-            time: '1pm',
-            title: 'Lunch & Debrief with Atlas',
-            detail: 'Ask Atlas what felt right. School culture matters — a nervous kid will tell you which school felt welcoming. Their instincts are valuable data.',
+            time: '12pm',
+            title: 'Lunch & Notes Review',
+            detail: "Debrief after school visits. Write down Atlas's impressions too — they matter.",
             tag: 'Family',
             tagColor: 'sage',
           },
           {
-            time: '3pm',
-            title: 'Clear Creek ISD / Friendswood Tour (Optional)',
-            detail: 'If time allows — Friendswood and Clear Lake area offer great schools in a calmer setting. Good option if a more relaxed community appeals.',
+            time: '2pm',
+            title: 'Second School Tour',
+            detail: 'Visit a second campus in a different neighborhood. Compare nurse staffing, cafeteria protocol, and general feel.',
             tag: 'Schools',
             tagColor: 'gold',
           },
           {
             time: '5pm',
-            title: 'Real Estate Meeting',
-            detail: 'Meet with a Houston buyer\'s agent. Share your top neighborhoods and school priorities. Ask them about flood history, HOA details, and home age (important for mold/HVAC).',
-            tag: 'Housing',
+            title: 'Friendswood or Clear Lake Drive',
+            detail: 'Quieter and more affordable. Note bayou proximity if mold is a concern.',
+            tag: 'Neighborhoods',
             tagColor: 'sage',
           },
         ]}
@@ -1669,38 +1688,31 @@ const ITINERARY_DAYS = [
         events={[
           {
             time: '9am',
-            title: 'The Woodlands Day Trip',
-            detail: "Drive 40 min north for a completely different vibe. The Woodlands Town Center, Lake Woodlands, and the trails are stunning. Conroe ISD is exceptional. See if the scale and feel resonates.",
+            title: 'The Woodlands Drive',
+            detail: 'Explore this master-planned community. Beautiful green spaces, but high tree pollen. Check newer neighborhoods for better HVAC.',
             tag: 'Neighborhoods',
             tagColor: 'sage',
           },
           {
             time: '11am',
-            title: 'Woodlands School Visit (Conroe ISD)',
-            detail: "If interested in The Woodlands, tour a Conroe ISD campus. Ask about indoor air quality standards, especially given the heavy tree canopy.",
+            title: 'Conroe ISD School Visit',
+            detail: 'Top-rated district. Peanut-free classrooms available. Note the commute distance to Medical Center.',
             tag: 'Schools',
             tagColor: 'gold',
           },
           {
-            time: '1pm',
-            title: 'Memorial Park & Buffalo Bayou (Houston)',
-            detail: "Head back to the city. Let Atlas explore Memorial Park's trails or Buffalo Bayou Park. Feel the green space. Check Atlas's reaction — this is data for outdoor allergen tolerance.",
+            time: '2pm',
+            title: 'Outdoor Time with Atlas',
+            detail: "Visit a local park. Watch how Atlas reacts to Houston's outdoor environment — useful data for your allergist.",
             tag: 'Family',
             tagColor: 'gold',
-          },
-          {
-            time: '3:30pm',
-            title: 'Pediatrician Consultations',
-            detail: "Visit or call 1–2 Houston pediatric practices near top neighborhoods. Confirm they work closely with allergists and have experience with food/environmental allergies.",
-            tag: 'Medical',
-            tagColor: 'sky',
           },
           {
             time: '6pm',
-            title: 'Houston Dinner Night Out',
-            detail: "Houston has world-class dining. Try The Original Ninfa's (allergy-adaptable Tex-Mex) or Peli Peli (South African fusion — great allergy communication). Celebrate Day 4.",
-            tag: 'Family',
-            tagColor: 'gold',
+            title: 'Neighborhood Shortlist Discussion',
+            detail: 'Narrow down to your top two neighborhoods. Compare allergy risk, commute, school rating, and cost.',
+            tag: 'Planning',
+            tagColor: 'sage',
           },
         ]}
       />
@@ -1714,38 +1726,31 @@ const ITINERARY_DAYS = [
         events={[
           {
             time: '9am',
-            title: 'Insurance Office / Benefits Meeting',
-            detail: "If an employer HR meeting is possible, join a benefits walkthrough. Otherwise: call your current insurer to confirm Texas coverage, COBRA timeline, and deductible status.",
-            tag: 'Insurance',
-            tagColor: 'sky',
-          },
-          {
-            time: '11am',
-            title: 'Fun Morning with Atlas',
-            detail: "Space Center Houston (allergy-safe, climate-controlled) or Houston Museum of Natural Science. Let Atlas lead — this trip isn't all logistics. This is their future home, too.",
-            tag: 'Adventure',
-            tagColor: 'gold',
-          },
-          {
-            time: '1:30pm',
-            title: 'Final Neighborhood Walkthrough',
-            detail: "Revisit your #1 or #2 neighborhood. Walk a block, visit a park, go into the HEB grocery store. Imagine an ordinary Tuesday. Does it feel right?",
+            title: 'Final Neighborhood Drive-Through',
+            detail: 'Return to your top choice. Walk around if possible. Confirm the feel is right for your family.',
             tag: 'Neighborhoods',
             tagColor: 'sage',
           },
           {
-            time: '3:30pm',
-            title: 'Family Planning Session',
-            detail: "Sit together (all three of you if Atlas is up for it). Share rankings for neighborhoods, schools, and overall feel. Make a joint short-list. You have your first-choice answers.",
-            tag: 'Planning',
-            tagColor: 'sage',
+            time: '11am',
+            title: 'Pediatrician Search Calls',
+            detail: 'Call 2–3 pediatricians in your top neighborhood to check availability and ask about allergy protocols.',
+            tag: 'Medical',
+            tagColor: 'sky',
           },
           {
-            time: '5pm',
-            title: 'Head Home — Carry the Vision',
-            detail: "You did it. Five days, full of information, real impressions, and a much clearer picture. The hard work is done. Houston is waiting for your family.",
-            tag: '🎉',
+            time: '1pm',
+            title: 'Farewell Houston Lunch',
+            detail: 'Celebrate a productive trip with Atlas. Acknowledge the big decisions made this week.',
+            tag: 'Family',
             tagColor: 'gold',
+          },
+          {
+            time: '3pm',
+            title: 'Head Home with a Plan',
+            detail: 'You have a neighborhood shortlist, a school shortlist, and an allergist contact. That is everything you came for.',
+            tag: 'Planning',
+            tagColor: 'sage',
           },
         ]}
       />
@@ -1765,8 +1770,8 @@ function ItinerarySection() {
 
       <EncouragingNote
         emoji="🗺️"
-        title="Five days is enough to know."
-        body="You don't need to solve everything on this trip. You need to go home with a clear first choice for neighborhood and school, an established allergist, and a sense of confidence. Trust your instincts — and trust Atlas's."
+        title="Five days is enough to make a clear decision."
+        body="Go home with a first-choice neighborhood, an established allergist, and a school shortlist. Trust your instincts and trust Atlas's."
         color="gold"
       />
 
@@ -1794,6 +1799,234 @@ function ItinerarySection() {
             </div>
           ))}
         </div>
+      </RevealDiv>
+    </SectionCard>
+  )
+}
+
+// ─── Footer ────────────────────────────────────────────────────────────────────
+
+// ─── Section 7: Renting (Apartment Comparison) ──────────────────────────────
+
+const APARTMENT_COLS: TableCol[] = [
+  { key: 'factor', header: 'Factor' },
+  { key: 'mio', header: 'Mio District West' },
+  { key: 'alta', header: 'Alta Cypress Springs' },
+  { key: 'braxton', header: 'Braxton at Tamarron' },
+  { key: 'allora', header: 'Allora Cinco Ranch' },
+  { key: 'waterstone', header: 'Waterstone at Cinco Ranch' },
+]
+
+const APARTMENT_ROWS: TableRow[] = [
+  {
+    factor: <span className="font-semibold">Year Built</span>,
+    mio: '2024–2025',
+    alta: '~2024',
+    braxton: '~2020',
+    allora: 'New build',
+    waterstone: '2013',
+  },
+  {
+    factor: <span className="font-semibold">2 Bed Price</span>,
+    mio: '$1,500–$1,700',
+    alta: '$1,400–$1,700',
+    braxton: '$1,600–$1,800',
+    allora: '$1,423–$1,699',
+    waterstone: '$1,300–$1,600',
+  },
+  {
+    factor: <span className="font-semibold">3 Bed Option</span>,
+    mio: 'Yes (higher $)',
+    alta: 'Yes (higher $)',
+    braxton: 'Yes (expensive)',
+    allora: 'Limited',
+    waterstone: 'Yes (budget-friendly)',
+  },
+  {
+    factor: <span className="font-semibold">Mold Risk</span>,
+    mio: '🟢 Very Low',
+    alta: '🟢 Very Low',
+    braxton: '🟢 Low',
+    allora: '🟢 Low',
+    waterstone: '🟡 Medium',
+  },
+  {
+    factor: <span className="font-semibold">Allergy Risk (air quality)</span>,
+    mio: '🟢 Best',
+    alta: '🟢 Very Good',
+    braxton: '🟢 Good',
+    allora: '🟢 Good',
+    waterstone: '🟡 Medium',
+  },
+  {
+    factor: <span className="font-semibold">Smoking Exposure Risk</span>,
+    mio: '🟢 Low',
+    alta: '🟢 Low–Medium',
+    braxton: '🟡 Medium',
+    allora: '🟡 Medium',
+    waterstone: '🟡 Medium',
+  },
+  {
+    factor: <span className="font-semibold">Safety / Family Feel</span>,
+    mio: '🟢 Excellent',
+    alta: '🟢 Excellent',
+    braxton: '🟢 Excellent',
+    allora: '🟢 Excellent',
+    waterstone: '🟢 Good',
+  },
+  {
+    factor: <span className="font-semibold">Overall Cleanliness</span>,
+    mio: '🟢 Highest',
+    alta: '🟢 Very High',
+    braxton: '🟢 High',
+    allora: '🟢 High',
+    waterstone: '🟡 Medium',
+  },
+  {
+    factor: <span className="font-semibold">Best For</span>,
+    mio: 'Health + peace of mind',
+    alta: 'Budget + new build',
+    braxton: 'Balanced option',
+    allora: 'Calm + location',
+    waterstone: 'Space on budget',
+  },
+]
+
+const VISIT_CHECKLIST: CheckCategory[] = [
+  {
+    title: 'On-Site Visit Checklist',
+    emoji: '📋',
+    items: [
+      {
+        id: 'visit-1',
+        text: 'Smell the air when you first walk in the front door',
+        note: 'Musty or stale air is a red flag even in newer buildings',
+      },
+      {
+        id: 'visit-2',
+        text: 'Check vents and bathroom ceilings for dark spots or discoloration',
+        note: 'Mold often starts in bathrooms and HVAC vents',
+      },
+      {
+        id: 'visit-3',
+        text: 'Open a closet and smell inside',
+        note: 'Closets trap humidity and reveal hidden moisture issues',
+      },
+      {
+        id: 'visit-4',
+        text: 'Ask: "Is this a smoke-free building?"',
+        note: 'Get the answer in writing if possible',
+      },
+      {
+        id: 'visit-5',
+        text: 'Visit in the evening to check noise level',
+        note: 'Daytime visits hide how loud neighbors and parking areas get',
+      },
+      {
+        id: 'visit-6',
+        text: 'Ask about the HVAC filter — when was it last changed?',
+        note: 'A dirty filter circulates dust and allergens throughout the unit',
+      },
+      {
+        id: 'visit-7',
+        text: 'Check window seals for gaps or condensation stains',
+        note: 'Gaps let humidity and outside allergens in',
+      },
+      {
+        id: 'visit-8',
+        text: 'Ask: "Has this unit had any water damage or repairs in the past two years?"',
+        note: 'Past water events can mean hidden mold even in newer units',
+      },
+    ],
+  },
+]
+
+function RentingSection() {
+  return (
+    <SectionCard id="renting">
+      <SectionHeader
+        icon="🏢"
+        title="Apartment Comparison Guide"
+        subtitle="Top Katy-area options filtered for mold risk, air quality, and Atlas's health"
+        color="sage"
+      />
+
+      <EncouragingNote
+        emoji="🧠"
+        title="What this comparison really means for you"
+        body="You are not looking for more options. You are choosing between the two best ones. Focus on mold risk and air quality first, then budget. The table below makes that decision easy."
+        color="sage"
+      />
+
+      <ComparisonTable columns={APARTMENT_COLS} rows={APARTMENT_ROWS} />
+
+      {/* Recommendation cards */}
+      <RevealDiv className="mt-6 grid md:grid-cols-3 gap-4">
+        <div className="p-5 bg-sage-50 border-2 border-sage-300 rounded-2xl">
+          <p className="text-lg font-bold text-sage-800 mb-2">🥇 Best Overall</p>
+          <p className="font-semibold text-sage-700 mb-3">Mio District West</p>
+          <ul className="space-y-1.5 text-sm text-sage-700">
+            <li>✓ Newest build of all five</li>
+            <li>✓ Lowest mold and allergen risk</li>
+            <li>✓ Often smoke-restricted building</li>
+            <li>✓ Best starting point for Atlas's air quality</li>
+          </ul>
+          <p className="mt-3 text-xs font-semibold text-sage-600">Best for health and peace of mind</p>
+        </div>
+        <div className="p-5 bg-sky-50 border-2 border-sky-200 rounded-2xl">
+          <p className="text-lg font-bold text-sky-800 mb-2">🥈 Best Value</p>
+          <p className="font-semibold text-sky-700 mb-3">Alta Cypress Springs</p>
+          <ul className="space-y-1.5 text-sm text-sky-700">
+            <li>✓ Also brand new construction</li>
+            <li>✓ Slightly cheaper than Mio</li>
+            <li>✓ Very strong mold and air quality profile</li>
+            <li>✓ Strong balance of price and safety</li>
+          </ul>
+          <p className="mt-3 text-xs font-semibold text-sky-600">Best if budget is the priority</p>
+        </div>
+        <div className="p-5 bg-gold-50 border-2 border-gold-200 rounded-2xl">
+          <p className="text-lg font-bold text-gold-800 mb-2">🥉 Safe Backup</p>
+          <p className="font-semibold text-gold-700 mb-3">Braxton at Tamarron</p>
+          <ul className="space-y-1.5 text-sm text-gold-700">
+            <li>✓ Still a good allergy profile</li>
+            <li>✓ Newer construction (~2020)</li>
+            <li>⚠ May stretch the budget at 2-bed</li>
+            <li>⚠ Medium smoking exposure risk</li>
+          </ul>
+          <p className="mt-3 text-xs font-semibold text-gold-600">Use only if top two are unavailable</p>
+        </div>
+      </RevealDiv>
+
+      {/* Avoid warning */}
+      <RevealDiv className="mt-6 p-5 bg-amber-50 border border-amber-200 rounded-2xl">
+        <p className="font-bold text-amber-800 mb-2">⚠️ What to avoid — based on Atlas's needs</p>
+        <p className="text-sm text-amber-700">
+          <span className="font-semibold">Waterstone at Cinco Ranch (2013)</span> — older construction means higher humidity buildup over time, more chance of mold, lingering smells, and maintenance gaps. The lower price reflects the age. It is not worth the health trade-off for your family.
+        </p>
+      </RevealDiv>
+
+      <div className="mt-6">
+        <InteractiveChecklist categories={VISIT_CHECKLIST} />
+      </div>
+
+      {/* Next Steps */}
+      <RevealDiv className="mt-6 p-5 bg-sage-50 border border-sage-200 rounded-2xl">
+        <h4 className="font-bold text-sage-800 mb-3">🏠 Next Steps</h4>
+        <ol className="space-y-2 text-sm text-sage-700">
+          {[
+            'Book tours at Mio District West and Alta Cypress Springs. Visit both before deciding — the in-person smell and feel matters more than any table.',
+            'Use the visit checklist above at both properties. Take photos of vents, bathrooms, and window seals.',
+            'Ask for a smoke-free policy in writing before signing the lease.',
+            'Choose the one that smells cleanest and feels calmest. Your instincts on this visit are data too.',
+          ].map((step, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="w-6 h-6 flex-shrink-0 bg-sage-200 text-sage-700 rounded-full flex items-center justify-center text-xs font-bold">
+                {i + 1}
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
       </RevealDiv>
     </SectionCard>
   )
@@ -1878,6 +2111,7 @@ function AtlasGuide() {
         <InsuranceSection />
         <NeighborhoodsSection />
         <ItinerarySection />
+        <RentingSection />
       </main>
       <Footer />
     </div>
